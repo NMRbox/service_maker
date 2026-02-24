@@ -1,0 +1,11 @@
+---
+script: do-something
+# optional. Required if more than one console script in pyprojec.toml
+account: www-data
+# optional. Run as root if not specified
+period: daily
+# daily, weekly
+time: 3:00 am
+# a systemd.time specifiction
+# exactly one of period or time is required
+...

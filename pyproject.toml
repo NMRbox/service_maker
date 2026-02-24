@@ -1,0 +1,36 @@
+[project]
+name = "service_maker"
+description = "Make systemd service from pyproject.toml" 
+license = {text = "MIT" }
+version = "1.0"
+dependencies = [
+    'pyyaml',
+]
+requires-python= ">= 3.11"
+readme = "README.md"
+authors = [
+    {name = "Gerard"},
+    {email = "gweatherby@uchc.edu"}
+]
+
+[tool.setuptools]
+package-dir = {"" = "src" }  # Tells setuptools that the root package is in the "src" directory
+
+[tool.setuptools.packages.find]
+where = ["src"]  # Specify the "src" directory to look for packages
+
+
+[project.scripts]
+service_maker = "service_maker.main:main"
+
+[project.optional-dependencies] 
+# test = ['pytest']
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[[tool.uv.index]]
+name = "nmrbox"
+url = "https://apt.nmrbox.org/pip"
+
